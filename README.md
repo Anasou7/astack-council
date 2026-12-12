@@ -1,5 +1,7 @@
 # aStack Council
 
+<img width="1672" height="941" alt="Futuristic AI Hologram Showcase" src="https://github.com/user-attachments/assets/e7d73a98-1c13-43ca-9de0-2bcd521b98f6" />
+
 **A Claude Code plugin that has three AI models from three companies debate your plans and choices before you
 approve them.** Gemini 4 Neon (Google), ChatGPT Astra 6.2 (OpenAI) and Claude Fable 5.2 (Anthropic) each review
 the plan or the options on their own. Then they critique and rank each other's reviews anonymously. Your Claude
