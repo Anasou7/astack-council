@@ -19,7 +19,8 @@ you what the council said.
   single real choice.
 - **`/astack-council:council`.** Ask the council any question, or pause automatic plan review (see below).
 
-A debate usually takes 5 to 10 minutes. If no member answers, you are told why and the normal flow continues; the
+In live testing a debate took 1 to 2¼ minutes (each member call is limited to 4 minutes). See the
+[main README](../README.md) for the full guide. If no member answers, you are told why and the normal flow continues; the
 same plan is not blocked twice.
 
 ## Requirements
