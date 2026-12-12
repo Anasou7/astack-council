@@ -1,0 +1,10 @@
+{
+  "members": [
+    {"id": "neon",  "displayName": "Gemini 4 Neon",     "command": "agy",    "model": "gemini-4-neon-high"},
+    {"id": "astra", "displayName": "ChatGPT Astra 6.2", "command": "codex",  "model": "gpt-6.2-astra", "effort": "high"},
+    {"id": "fable", "displayName": "Claude Fable 5.2",  "command": "claude", "model": "claude-fable-5-2"}
+  ],
+  "perCallTimeoutMs": 240000,
+  "digestCap": 8000,
+  "planGlobs": ["docs/superpowers/plans/**/*.md", "docs/**/*plan*.md"]
+}
