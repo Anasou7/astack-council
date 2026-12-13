@@ -3,7 +3,7 @@
 <img width="2720" height="1530" alt="Council" src="https://github.com/user-attachments/assets/4fcb49ae-90d3-49e4-826e-b63fea5fd5a9" />
 
 **A Claude Code plugin that has three AI models from three companies debate your plans and choices before you
-approve them.** Gemini 4 Neon (Google), ChatGPT Astra 6.2 (OpenAI) and Claude Fable 5.2 (Anthropic) each review
+approve them.** Gemini 4 Neon (Google), ChatGPT Astra 6.3 (OpenAI) and Claude Fable 5.2 (Anthropic) each review
 the plan or the options on their own. Then they critique and rank each other's reviews anonymously. Your Claude
 Code session reads the result, revises the plan or the options, and shows you what the council said. You make
 the decision, and you never leave the Claude app.
@@ -68,8 +68,8 @@ Each debate has three stages, following llm-council:
 The full debate is saved as a Markdown report, with every member's text, the anonymous labels revealed and the
 rankings. Claude only gets a capped digest, so long debates don't flood your session.
 
-**Timing.** In live testing, debates took between 1 and 2¼ minutes. Each member call is limited to 4 minutes,
-so a debate takes at most about 8 minutes plus overhead.
+**Timing.** In live testing, debates took between 1 and 2¼ minutes. Each member call is limited to 7 minutes,
+so a debate takes at most about 14 minutes plus overhead (a large project can need several minutes per member).
 
 **When a member fails.** If a member's tool is missing, not signed in or times out, the debate continues without
 it, and the result names the missing member and the reason. If no member answers, Claude tells you the council
@@ -99,7 +99,7 @@ questions keep working.
   | Member | Tool | Account | Default model |
   |---|---|---|---|
   | Gemini 4 Neon | `agy` (Antigravity CLI) | Google | `gemini-4-neon-high` |
-  | ChatGPT Astra 6.2 | `codex` (Codex CLI) | OpenAI | `gpt-6.2-astra`, high effort |
+  | ChatGPT Astra 6.3 | `codex` (Codex CLI) | OpenAI | `gpt-6.3-astra`, high effort |
   | Claude Fable 5.2 | `claude` (Claude Code CLI) | Anthropic | `claude-fable-5-2` |
 
   - **The `claude` CLI needs its own sign-in.** Run `claude auth login` in a terminal. It must be version
@@ -156,10 +156,10 @@ Everything lives in [`council/config.json`](council/config.json):
 {
   "members": [
     {"id": "neon",  "displayName": "Gemini 4 Neon",     "command": "agy",    "model": "gemini-4-neon-high"},
-    {"id": "astra", "displayName": "ChatGPT Astra 6.2", "command": "codex",  "model": "gpt-6.2-astra", "effort": "high"},
+    {"id": "astra", "displayName": "ChatGPT Astra 6.3", "command": "codex",  "model": "gpt-6.3-astra", "effort": "high"},
     {"id": "fable", "displayName": "Claude Fable 5.2",  "command": "claude", "model": "claude-fable-5-2"}
   ],
-  "perCallTimeoutMs": 240000,
+  "perCallTimeoutMs": 420000,
   "digestCap": 8000,
   "planGlobs": ["docs/superpowers/plans/**/*.md", "docs/**/*plan*.md"]
 }
@@ -171,7 +171,7 @@ Everything lives in [`council/config.json`](council/config.json):
 | `members[].effort` | Reasoning effort for Astra (`codex`). |
 | `members[].displayName` | The name shown in results. |
 | `members[].id` | Selects the adapter (`neon` → `agy`, `astra` → `codex`, `fable` → `claude`). Another CLI needs a new adapter in [`council/lib/members.mjs`](council/lib/members.mjs). |
-| `perCallTimeoutMs` | The time limit for each member call, in milliseconds (default 4 min). |
+| `perCallTimeoutMs` | The time limit for each member call, in milliseconds (default 7 min). |
 | `digestCap` | The maximum length of the digest Claude receives, in characters. |
 | `planGlobs` | Which files count as plan files, relative to the project folder. |
 

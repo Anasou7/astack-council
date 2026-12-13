@@ -291,7 +291,7 @@ test('status reports the pause state and not-found member CLIs', (t) => {
   const lines = r.stdout.trim().split(/\r?\n/);
   assert.equal(lines[0], 'Automatic plan review: paused (/astack-council:council on to resume)');
   assert.ok(lines.includes('Gemini 4 Neon: not found: agy'), r.stdout);
-  assert.ok(lines.includes('ChatGPT Astra 6.2: not found: codex'), r.stdout);
+  assert.ok(lines.includes('ChatGPT Astra 6.3: not found: codex'), r.stdout);
   assert.ok(lines.includes('Claude Fable 5.2: not found: claude'), r.stdout);
   assert.ok(lines.some((l) => l.startsWith('Claude CLI sign-in: unknown')), r.stdout);
 });
@@ -308,7 +308,7 @@ test('status reports ok for CLIs that answer --version', (t) => {
   assert.equal(r.code, 0, r.stderr);
   const lines = r.stdout.trim().split(/\r?\n/);
   assert.equal(lines[0], 'Automatic plan review: on');
-  for (const name of ['Gemini 4 Neon', 'ChatGPT Astra 6.2', 'Claude Fable 5.2']) {
+  for (const name of ['Gemini 4 Neon', 'ChatGPT Astra 6.3', 'Claude Fable 5.2']) {
     assert.ok(lines.includes(`${name}: ok`), r.stdout);
   }
   // node standing in for `claude` cannot answer `auth status`.

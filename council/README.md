@@ -1,7 +1,7 @@
 # aStack Council
 
 A Claude Code plugin. Before you approve a plan or pick an option, three other AI models debate it:
-Gemini 4 Neon, ChatGPT Astra 6.2 and Claude Fable 5.2. Each one reviews it on its own, then they rank each
+Gemini 4 Neon, ChatGPT Astra 6.3 and Claude Fable 5.2. Each one reviews it on its own, then they rank each
 other's reviews anonymously. Your session's Claude reads the result, revises the plan or the options, and shows
 you what the council said.
 
@@ -19,7 +19,7 @@ you what the council said.
   single real choice.
 - **`/astack-council:council`.** Ask the council any question, or pause automatic plan review (see below).
 
-In live testing a debate took 1 to 2¼ minutes (each member call is limited to 4 minutes). See the
+In live testing a debate took 1 to 2¼ minutes (each member call is limited to 7 minutes). See the
 [main README](../README.md) for the full guide. If no member answers, you are told why and the normal flow continues; the
 same plan is not blocked twice.
 
@@ -28,7 +28,7 @@ same plan is not blocked twice.
 - Node.js 24 or later.
 - These command-line tools installed, on `PATH` and signed in to your own accounts:
   - `agy` (Google) for Gemini 4 Neon
-  - `codex` (OpenAI) for ChatGPT Astra 6.2
+  - `codex` (OpenAI) for ChatGPT Astra 6.3
   - `claude` (Anthropic) for Claude Fable 5.2. The standalone CLI needs its own sign-in: run
     `claude auth login` in a terminal.
 - The models come from `config.json` (`members[].model`, and `effort` for Astra). Change them there.
